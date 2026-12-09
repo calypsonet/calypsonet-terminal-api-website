@@ -2,27 +2,27 @@
   "total_count": 2,
   "check_runs": [
     {
-      "id": 137591570301,
+      "id": 148244759643,
       "name": "publish-snapshot / reusable-publish-snapshot",
-      "node_id": "CR_kwDOOlf9AM8AAAAgCRi_fQ",
-      "head_sha": "a9addce71bedf7786dba160b40cfc561956cf86b",
-      "external_id": "5b939bc3-465a-526d-91aa-4bc26b49cde7",
-      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-storagecard-api-spec/check-runs/137591570301",
-      "html_url": "https://github.com/calypsonet/calypsonet-terminal-storagecard-api-spec/actions/runs/45144877923/job/137591570301",
-      "details_url": "https://github.com/calypsonet/calypsonet-terminal-storagecard-api-spec/actions/runs/45144877923/job/137591570301",
+      "node_id": "CR_kwDOOlf9AM8AAAAihBOEWw",
+      "head_sha": "429484a6b0ce6ded3b4a83ba95b54b743db00598",
+      "external_id": "f1f5e2f0-07ba-54e0-827f-e7978a9d40a5",
+      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-storagecard-api-spec/check-runs/148244759643",
+      "html_url": "https://github.com/calypsonet/calypsonet-terminal-storagecard-api-spec/actions/runs/48287147519/job/148244759643",
+      "details_url": "https://github.com/calypsonet/calypsonet-terminal-storagecard-api-spec/actions/runs/48287147519/job/148244759643",
       "status": "completed",
       "conclusion": "success",
-      "started_at": "2026-11-23T09:12:01Z",
-      "completed_at": "2026-11-23T09:12:40Z",
+      "started_at": "2026-12-09T11:01:42Z",
+      "completed_at": "2026-12-09T11:02:21Z",
       "output": {
         "title": null,
         "summary": null,
         "text": null,
-        "annotations_count": 1,
-        "annotations_url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-storagecard-api-spec/check-runs/137591570301/annotations"
+        "annotations_count": 0,
+        "annotations_url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-storagecard-api-spec/check-runs/148244759643/annotations"
       },
       "check_suite": {
-        "id": 122164249438
+        "id": 130532162617
       },
       "app": {
         "id": 15368,
@@ -119,27 +119,27 @@
       ]
     },
     {
-      "id": 137591565746,
+      "id": 148244754366,
       "name": "check-diagram-identity",
-      "node_id": "CR_kwDOOlf9AM8AAAAgCRitsg",
-      "head_sha": "a9addce71bedf7786dba160b40cfc561956cf86b",
-      "external_id": "32bac141-e2e5-533c-adbb-41dca968b5ae",
-      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-storagecard-api-spec/check-runs/137591565746",
-      "html_url": "https://github.com/calypsonet/calypsonet-terminal-storagecard-api-spec/actions/runs/45144876654/job/137591565746",
-      "details_url": "https://github.com/calypsonet/calypsonet-terminal-storagecard-api-spec/actions/runs/45144876654/job/137591565746",
+      "node_id": "CR_kwDOOlf9AM8AAAAihBNvvg",
+      "head_sha": "429484a6b0ce6ded3b4a83ba95b54b743db00598",
+      "external_id": "af5864aa-396c-543c-8853-f96033d24798",
+      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-storagecard-api-spec/check-runs/148244754366",
+      "html_url": "https://github.com/calypsonet/calypsonet-terminal-storagecard-api-spec/actions/runs/48287146079/job/148244754366",
+      "details_url": "https://github.com/calypsonet/calypsonet-terminal-storagecard-api-spec/actions/runs/48287146079/job/148244754366",
       "status": "completed",
       "conclusion": "success",
-      "started_at": "2026-11-23T09:12:01Z",
-      "completed_at": "2026-11-23T09:12:07Z",
+      "started_at": "2026-12-09T11:01:42Z",
+      "completed_at": "2026-12-09T11:01:56Z",
       "output": {
         "title": null,
         "summary": null,
         "text": null,
         "annotations_count": 1,
-        "annotations_url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-storagecard-api-spec/check-runs/137591565746/annotations"
+        "annotations_url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-storagecard-api-spec/check-runs/148244754366/annotations"
       },
       "check_suite": {
-        "id": 122164245909
+        "id": 130532158948
       },
       "app": {
         "id": 15368,

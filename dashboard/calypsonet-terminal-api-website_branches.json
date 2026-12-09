@@ -2,16 +2,16 @@
   {
     "name": "gh-pages",
     "commit": {
-      "sha": "257f44f4b50bc7b5c3b216beee0eb95aade26d80",
-      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-api-website/commits/257f44f4b50bc7b5c3b216beee0eb95aade26d80"
+      "sha": "843ab898f3924ab19787b2d145bcc4bc3d222c8c",
+      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-api-website/commits/843ab898f3924ab19787b2d145bcc4bc3d222c8c"
     },
     "protected": false
   },
   {
     "name": "main",
     "commit": {
-      "sha": "0483b6be269067b9d0ba9970b4551691a4247a2b",
-      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-api-website/commits/0483b6be269067b9d0ba9970b4551691a4247a2b"
+      "sha": "ed7586ff3365dfe4c03b773cc45f6fcc81942f10",
+      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-api-website/commits/ed7586ff3365dfe4c03b773cc45f6fcc81942f10"
     },
     "protected": false
   }

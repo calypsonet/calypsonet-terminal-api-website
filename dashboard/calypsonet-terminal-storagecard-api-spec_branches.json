@@ -2,16 +2,16 @@
   {
     "name": "doc",
     "commit": {
-      "sha": "af2e39ccfe5673912966970f75b8cb52959eca9c",
-      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-storagecard-api-spec/commits/af2e39ccfe5673912966970f75b8cb52959eca9c"
+      "sha": "e595024218394de8c45564e43ef17df633e90680",
+      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-storagecard-api-spec/commits/e595024218394de8c45564e43ef17df633e90680"
     },
     "protected": false
   },
   {
     "name": "main",
     "commit": {
-      "sha": "a9addce71bedf7786dba160b40cfc561956cf86b",
-      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-storagecard-api-spec/commits/a9addce71bedf7786dba160b40cfc561956cf86b"
+      "sha": "429484a6b0ce6ded3b4a83ba95b54b743db00598",
+      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-storagecard-api-spec/commits/429484a6b0ce6ded3b4a83ba95b54b743db00598"
     },
     "protected": false
   }

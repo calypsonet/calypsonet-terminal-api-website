@@ -2,27 +2,27 @@
   "total_count": 2,
   "check_runs": [
     {
-      "id": 131983787292,
+      "id": 148244807803,
       "name": "publish-snapshot / reusable-publish-snapshot",
-      "node_id": "CR_kwDORdbItM8AAAAeutjFHA",
-      "head_sha": "b5c8c9e703378ec5e226723c8472d4244fb3b2d9",
-      "external_id": "d1a38cdd-ca59-57c9-b25c-26a56946b7d5",
-      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-genericcard-api-spec/check-runs/131983787292",
-      "html_url": "https://github.com/calypsonet/calypsonet-terminal-genericcard-api-spec/actions/runs/43454164026/job/131983787292",
-      "details_url": "https://github.com/calypsonet/calypsonet-terminal-genericcard-api-spec/actions/runs/43454164026/job/131983787292",
+      "node_id": "CR_kwDORdbItM8AAAAihBRAew",
+      "head_sha": "185f159e6b5149da5632d5c77f198d58b227fbd8",
+      "external_id": "5831c132-b476-53cc-9ffc-17803822c5e6",
+      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-genericcard-api-spec/check-runs/148244807803",
+      "html_url": "https://github.com/calypsonet/calypsonet-terminal-genericcard-api-spec/actions/runs/48287161270/job/148244807803",
+      "details_url": "https://github.com/calypsonet/calypsonet-terminal-genericcard-api-spec/actions/runs/48287161270/job/148244807803",
       "status": "completed",
       "conclusion": "success",
-      "started_at": "2026-11-13T15:35:48Z",
-      "completed_at": "2026-11-13T15:36:23Z",
+      "started_at": "2026-12-09T11:01:46Z",
+      "completed_at": "2026-12-09T11:02:23Z",
       "output": {
         "title": null,
         "summary": null,
         "text": null,
-        "annotations_count": 2,
-        "annotations_url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-genericcard-api-spec/check-runs/131983787292/annotations"
+        "annotations_count": 0,
+        "annotations_url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-genericcard-api-spec/check-runs/148244807803/annotations"
       },
       "check_suite": {
-        "id": 117665930156
+        "id": 130532199429
       },
       "app": {
         "id": 15368,
@@ -119,27 +119,27 @@
       ]
     },
     {
-      "id": 131983782800,
+      "id": 148244803590,
       "name": "check-diagram-identity",
-      "node_id": "CR_kwDORdbItM8AAAAeutizkA",
-      "head_sha": "b5c8c9e703378ec5e226723c8472d4244fb3b2d9",
-      "external_id": "68f25bb1-2db2-51a0-962b-369926b9af5b",
-      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-genericcard-api-spec/check-runs/131983782800",
-      "html_url": "https://github.com/calypsonet/calypsonet-terminal-genericcard-api-spec/actions/runs/43454162465/job/131983782800",
-      "details_url": "https://github.com/calypsonet/calypsonet-terminal-genericcard-api-spec/actions/runs/43454162465/job/131983782800",
+      "node_id": "CR_kwDORdbItM8AAAAihBQwBg",
+      "head_sha": "185f159e6b5149da5632d5c77f198d58b227fbd8",
+      "external_id": "e2ad703d-c4d7-58dc-bcd1-83a17e510e01",
+      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-genericcard-api-spec/check-runs/148244803590",
+      "html_url": "https://github.com/calypsonet/calypsonet-terminal-genericcard-api-spec/actions/runs/48287160286/job/148244803590",
+      "details_url": "https://github.com/calypsonet/calypsonet-terminal-genericcard-api-spec/actions/runs/48287160286/job/148244803590",
       "status": "completed",
       "conclusion": "success",
-      "started_at": "2026-11-13T15:35:48Z",
-      "completed_at": "2026-11-13T15:35:54Z",
+      "started_at": "2026-12-09T11:01:46Z",
+      "completed_at": "2026-12-09T11:01:53Z",
       "output": {
         "title": null,
         "summary": null,
         "text": null,
-        "annotations_count": 2,
-        "annotations_url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-genericcard-api-spec/check-runs/131983782800/annotations"
+        "annotations_count": 1,
+        "annotations_url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-genericcard-api-spec/check-runs/148244803590/annotations"
       },
       "check_suite": {
-        "id": 117665926194
+        "id": 130532196246
       },
       "app": {
         "id": 15368,

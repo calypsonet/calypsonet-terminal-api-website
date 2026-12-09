@@ -2,27 +2,27 @@
   "total_count": 2,
   "check_runs": [
     {
-      "id": 135593250205,
+      "id": 148244851042,
       "name": "publish-snapshot / reusable-publish-snapshot",
-      "node_id": "CR_kwDOHZ2TmM8AAAAfkfzNnQ",
-      "head_sha": "23c717e4a91b5353eb4a7277c09cb38c64e584db",
-      "external_id": "e4d8259b-3560-5699-a6d3-8217c904afbf",
-      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-reader-api-spec/check-runs/135593250205",
-      "html_url": "https://github.com/calypsonet/calypsonet-terminal-reader-api-spec/actions/runs/44533645485/job/135593250205",
-      "details_url": "https://github.com/calypsonet/calypsonet-terminal-reader-api-spec/actions/runs/44533645485/job/135593250205",
+      "node_id": "CR_kwDOHZ2TmM8AAAAihBTpYg",
+      "head_sha": "af67a7910f879910aa1e882b7479ac008e01aced",
+      "external_id": "2a96c720-67ed-5e0b-88c8-ad4fb0fe756c",
+      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-reader-api-spec/check-runs/148244851042",
+      "html_url": "https://github.com/calypsonet/calypsonet-terminal-reader-api-spec/actions/runs/48287172708/job/148244851042",
+      "details_url": "https://github.com/calypsonet/calypsonet-terminal-reader-api-spec/actions/runs/48287172708/job/148244851042",
       "status": "completed",
       "conclusion": "success",
-      "started_at": "2026-11-19T13:27:38Z",
-      "completed_at": "2026-11-19T13:28:24Z",
+      "started_at": "2026-12-09T11:01:51Z",
+      "completed_at": "2026-12-09T11:02:30Z",
       "output": {
         "title": null,
         "summary": null,
         "text": null,
-        "annotations_count": 1,
-        "annotations_url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-reader-api-spec/check-runs/135593250205/annotations"
+        "annotations_count": 0,
+        "annotations_url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-reader-api-spec/check-runs/148244851042/annotations"
       },
       "check_suite": {
-        "id": 120546725679
+        "id": 130532231701
       },
       "app": {
         "id": 15368,
@@ -119,27 +119,27 @@
       ]
     },
     {
-      "id": 135593244739,
+      "id": 148244846025,
       "name": "check-diagram-identity",
-      "node_id": "CR_kwDOHZ2TmM8AAAAfkfy4Qw",
-      "head_sha": "23c717e4a91b5353eb4a7277c09cb38c64e584db",
-      "external_id": "4ab7013c-d843-5ce9-9a7d-5dd7339842d3",
-      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-reader-api-spec/check-runs/135593244739",
-      "html_url": "https://github.com/calypsonet/calypsonet-terminal-reader-api-spec/actions/runs/44533644165/job/135593244739",
-      "details_url": "https://github.com/calypsonet/calypsonet-terminal-reader-api-spec/actions/runs/44533644165/job/135593244739",
+      "node_id": "CR_kwDOHZ2TmM8AAAAihBTVyQ",
+      "head_sha": "af67a7910f879910aa1e882b7479ac008e01aced",
+      "external_id": "f5d59bb6-ff1a-50ce-98ed-0902a1fd73fc",
+      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-reader-api-spec/check-runs/148244846025",
+      "html_url": "https://github.com/calypsonet/calypsonet-terminal-reader-api-spec/actions/runs/48287171436/job/148244846025",
+      "details_url": "https://github.com/calypsonet/calypsonet-terminal-reader-api-spec/actions/runs/48287171436/job/148244846025",
       "status": "completed",
       "conclusion": "success",
-      "started_at": "2026-11-19T13:27:37Z",
-      "completed_at": "2026-11-19T13:27:44Z",
+      "started_at": "2026-12-09T11:01:50Z",
+      "completed_at": "2026-12-09T11:01:56Z",
       "output": {
         "title": null,
         "summary": null,
         "text": null,
         "annotations_count": 1,
-        "annotations_url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-reader-api-spec/check-runs/135593244739/annotations"
+        "annotations_url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-reader-api-spec/check-runs/148244846025/annotations"
       },
       "check_suite": {
-        "id": 120546722221
+        "id": 130532228163
       },
       "app": {
         "id": 15368,

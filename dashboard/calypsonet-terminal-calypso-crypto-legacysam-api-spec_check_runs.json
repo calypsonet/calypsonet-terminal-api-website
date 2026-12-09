@@ -2,27 +2,27 @@
   "total_count": 2,
   "check_runs": [
     {
-      "id": 126026474194,
+      "id": 148244597714,
       "name": "publish-snapshot / reusable-publish-snapshot",
-      "node_id": "CR_kwDOIUjyd88AAAAdV8Ni0g",
-      "head_sha": "39ecd52c42a231c8caff1333c4aa4cc1c3c0184d",
-      "external_id": "4b40368b-f78f-55fa-aa1f-25a6d46cacd2",
-      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-calypso-crypto-legacysam-api-spec/check-runs/126026474194",
-      "html_url": "https://github.com/calypsonet/calypsonet-terminal-calypso-crypto-legacysam-api-spec/actions/runs/41667450574/job/126026474194",
-      "details_url": "https://github.com/calypsonet/calypsonet-terminal-calypso-crypto-legacysam-api-spec/actions/runs/41667450574/job/126026474194",
+      "node_id": "CR_kwDOIUjyd88AAAAihBEL0g",
+      "head_sha": "062d562cbb3070595f67bc211ba2936064e135b9",
+      "external_id": "e001924e-6dcc-57d7-91e3-9cb0d914c979",
+      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-calypso-crypto-legacysam-api-spec/check-runs/148244597714",
+      "html_url": "https://github.com/calypsonet/calypsonet-terminal-calypso-crypto-legacysam-api-spec/actions/runs/48287101434/job/148244597714",
+      "details_url": "https://github.com/calypsonet/calypsonet-terminal-calypso-crypto-legacysam-api-spec/actions/runs/48287101434/job/148244597714",
       "status": "completed",
       "conclusion": "success",
-      "started_at": "2026-11-03T15:47:08Z",
-      "completed_at": "2026-11-03T15:48:03Z",
+      "started_at": "2026-12-09T11:01:26Z",
+      "completed_at": "2026-12-09T11:02:15Z",
       "output": {
         "title": null,
         "summary": null,
         "text": null,
-        "annotations_count": 2,
-        "annotations_url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-calypso-crypto-legacysam-api-spec/check-runs/126026474194/annotations"
+        "annotations_count": 0,
+        "annotations_url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-calypso-crypto-legacysam-api-spec/check-runs/148244597714/annotations"
       },
       "check_suite": {
-        "id": 112911333006
+        "id": 130532033061
       },
       "app": {
         "id": 15368,
@@ -119,27 +119,27 @@
       ]
     },
     {
-      "id": 126026464479,
+      "id": 148244592808,
       "name": "check-diagram-identity",
-      "node_id": "CR_kwDOIUjyd88AAAAdV8M83w",
-      "head_sha": "39ecd52c42a231c8caff1333c4aa4cc1c3c0184d",
-      "external_id": "81b1fbb0-bb8d-5823-a64c-2d8e8afb2e8e",
-      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-calypso-crypto-legacysam-api-spec/check-runs/126026464479",
-      "html_url": "https://github.com/calypsonet/calypsonet-terminal-calypso-crypto-legacysam-api-spec/actions/runs/41667448774/job/126026464479",
-      "details_url": "https://github.com/calypsonet/calypsonet-terminal-calypso-crypto-legacysam-api-spec/actions/runs/41667448774/job/126026464479",
+      "node_id": "CR_kwDOIUjyd88AAAAihBD4qA",
+      "head_sha": "062d562cbb3070595f67bc211ba2936064e135b9",
+      "external_id": "3cdb738c-93d7-5d1c-8449-abc94d87f372",
+      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-calypso-crypto-legacysam-api-spec/check-runs/148244592808",
+      "html_url": "https://github.com/calypsonet/calypsonet-terminal-calypso-crypto-legacysam-api-spec/actions/runs/48287099849/job/148244592808",
+      "details_url": "https://github.com/calypsonet/calypsonet-terminal-calypso-crypto-legacysam-api-spec/actions/runs/48287099849/job/148244592808",
       "status": "completed",
       "conclusion": "success",
-      "started_at": "2026-11-03T15:47:10Z",
-      "completed_at": "2026-11-03T15:47:19Z",
+      "started_at": "2026-12-09T11:01:26Z",
+      "completed_at": "2026-12-09T11:01:32Z",
       "output": {
         "title": null,
         "summary": null,
         "text": null,
-        "annotations_count": 2,
-        "annotations_url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-calypso-crypto-legacysam-api-spec/check-runs/126026464479/annotations"
+        "annotations_count": 1,
+        "annotations_url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-calypso-crypto-legacysam-api-spec/check-runs/148244592808/annotations"
       },
       "check_suite": {
-        "id": 112911328102
+        "id": 130532028939
       },
       "app": {
         "id": 15368,

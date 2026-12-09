@@ -2,16 +2,16 @@
   {
     "name": "doc",
     "commit": {
-      "sha": "68d46ec8e9a39791d3dd4b2a5ea5b1016fb93754",
-      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-calypso-card-api-spec/commits/68d46ec8e9a39791d3dd4b2a5ea5b1016fb93754"
+      "sha": "82e864a030f7e6831b6ab019ceba105a8bb59129",
+      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-calypso-card-api-spec/commits/82e864a030f7e6831b6ab019ceba105a8bb59129"
     },
     "protected": false
   },
   {
     "name": "main",
     "commit": {
-      "sha": "5fbb2c6e3afc358223de6aa44fff6115ef2ad98c",
-      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-calypso-card-api-spec/commits/5fbb2c6e3afc358223de6aa44fff6115ef2ad98c"
+      "sha": "d9c5afd520606bf42acc7bea21792987002cf5d3",
+      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-calypso-card-api-spec/commits/d9c5afd520606bf42acc7bea21792987002cf5d3"
     },
     "protected": false
   }

@@ -2,16 +2,16 @@
   {
     "name": "doc",
     "commit": {
-      "sha": "7a7464e6b3a75a608a5edff3a6b2853bb8bea04e",
-      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-reader-definitions-api-spec/commits/7a7464e6b3a75a608a5edff3a6b2853bb8bea04e"
+      "sha": "cb135af1c4a38a892e8eaecd4858095ebbe5fc95",
+      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-reader-definitions-api-spec/commits/cb135af1c4a38a892e8eaecd4858095ebbe5fc95"
     },
     "protected": false
   },
   {
     "name": "main",
     "commit": {
-      "sha": "5419da5d6cf4b112ab05440f017c40f622737c1e",
-      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-reader-definitions-api-spec/commits/5419da5d6cf4b112ab05440f017c40f622737c1e"
+      "sha": "4f4ebbb8363ccc7baaade0be8e4961a34332cb13",
+      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-reader-definitions-api-spec/commits/4f4ebbb8363ccc7baaade0be8e4961a34332cb13"
     },
     "protected": false
   }
