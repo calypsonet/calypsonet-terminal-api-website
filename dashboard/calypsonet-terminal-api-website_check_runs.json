@@ -2,27 +2,27 @@
   "total_count": 1,
   "check_runs": [
     {
-      "id": 148397122033,
+      "id": 154327705429,
       "name": "deploy",
-      "node_id": "CR_kwDOGPbtzc8AAAAijShh8Q",
-      "head_sha": "ed7586ff3365dfe4c03b773cc45f6fcc81942f10",
-      "external_id": "bcbeb611-4438-58b4-8f47-760ad952b682",
-      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-api-website/check-runs/148397122033",
-      "html_url": "https://github.com/calypsonet/calypsonet-terminal-api-website/actions/runs/48330433398/job/148397122033",
-      "details_url": "https://github.com/calypsonet/calypsonet-terminal-api-website/actions/runs/48330433398/job/148397122033",
+      "node_id": "CR_kwDOGPbtzc8AAAAj7qXnVQ",
+      "head_sha": "db730a568e68b45bbcff8218409dfa41139ab94f",
+      "external_id": "9e1f4890-eee3-5004-95b2-4902609a4f76",
+      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-api-website/check-runs/154327705429",
+      "html_url": "https://github.com/calypsonet/calypsonet-terminal-api-website/actions/runs/50059915684/job/154327705429",
+      "details_url": "https://github.com/calypsonet/calypsonet-terminal-api-website/actions/runs/50059915684/job/154327705429",
       "status": "in_progress",
       "conclusion": null,
-      "started_at": "2026-12-09T14:58:35Z",
+      "started_at": "2026-12-17T13:06:57Z",
       "completed_at": null,
       "output": {
         "title": null,
         "summary": null,
         "text": null,
         "annotations_count": 0,
-        "annotations_url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-api-website/check-runs/148397122033/annotations"
+        "annotations_url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-api-website/check-runs/154327705429/annotations"
       },
       "check_suite": {
-        "id": 130651281635
+        "id": 135299949728
       },
       "app": {
         "id": 15368,

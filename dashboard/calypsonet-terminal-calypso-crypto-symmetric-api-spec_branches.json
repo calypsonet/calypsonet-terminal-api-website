@@ -2,16 +2,16 @@
   {
     "name": "doc",
     "commit": {
-      "sha": "97fbc43b7b4aaa1ec77fa8f482d3b808022ce8ea",
-      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-calypso-crypto-symmetric-api-spec/commits/97fbc43b7b4aaa1ec77fa8f482d3b808022ce8ea"
+      "sha": "bc0829ca831b6f6524ea947008e994e8e6f57447",
+      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-calypso-crypto-symmetric-api-spec/commits/bc0829ca831b6f6524ea947008e994e8e6f57447"
     },
     "protected": false
   },
   {
     "name": "main",
     "commit": {
-      "sha": "bc9e603d5a2bccb2dded64f83c7c7cf3e62cda15",
-      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-calypso-crypto-symmetric-api-spec/commits/bc9e603d5a2bccb2dded64f83c7c7cf3e62cda15"
+      "sha": "916f8f6bd797516ebcf1527fdcb68dd5d766426c",
+      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-calypso-crypto-symmetric-api-spec/commits/916f8f6bd797516ebcf1527fdcb68dd5d766426c"
     },
     "protected": false
   }

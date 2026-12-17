@@ -2,16 +2,16 @@
   {
     "name": "doc",
     "commit": {
-      "sha": "55333e3f99efc48757605f0b4b00123f22acf89a",
-      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-calypso-crypto-legacysam-api-spec/commits/55333e3f99efc48757605f0b4b00123f22acf89a"
+      "sha": "2a6e049c3c97ba284e9f287f08e2af85729347bc",
+      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-calypso-crypto-legacysam-api-spec/commits/2a6e049c3c97ba284e9f287f08e2af85729347bc"
     },
     "protected": false
   },
   {
     "name": "main",
     "commit": {
-      "sha": "062d562cbb3070595f67bc211ba2936064e135b9",
-      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-calypso-crypto-legacysam-api-spec/commits/062d562cbb3070595f67bc211ba2936064e135b9"
+      "sha": "3bb841e7547c9eb4d6eabd4f8e8423dfdf1ab304",
+      "url": "https://api.github.com/repos/calypsonet/calypsonet-terminal-calypso-crypto-legacysam-api-spec/commits/3bb841e7547c9eb4d6eabd4f8e8423dfdf1ab304"
     },
     "protected": false
   }
