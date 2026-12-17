@@ -54,7 +54,7 @@ Alignment of the Keypop Java implementations with these versions and the writing
 
 > **New API: Terminal Reader Definitions API**
 >
-> Version 3.0.0 introduces a new **foundation API** dedicated to hosting **cross-cutting enumerated types** of the Terminal APIs. It is created on the occasion of Theme 6 to host `RfTechnology` and `CardType`, but its scope is broader: it is **intended to potentially host other enumerations** that constitute **global constants** shared by several Terminal APIs. The Terminal Reader API now **depends** on this new API.
+> Version 3.0.0 introduces a new **definitions API** dedicated to hosting **cross-cutting enumerated types** of the Terminal APIs. It is created on the occasion of Theme 6 to host `RfTechnology` and `CardType`, but its scope is broader: it is **intended to potentially host other enumerations** that constitute **global constants** shared by several Terminal APIs. The Terminal Reader API now **depends** on this new API.
 >
 > Concretely, this translates into:
 >
@@ -92,7 +92,7 @@ Each `calypsonet-terminal-*-api-spec` repository hosted on [github.com/calypsone
 **Diagram reading conventions**:
 
 - elements in **blue** are **additions or modifications** of the new version;
-- elements in **grey** are **under study** ("work in progress"): they have never been implemented and are not part of the normative scope (see §22);
+- elements in **gray** are **under study** ("work in progress"): they have never been implemented and are not part of the normative scope (see §22);
 - green classes group **data, constants, enumerations and errors**;
 - signatures follow the language-independent notation described in Theme 10 (`→ Self`, `T?`, `val property: Type = default`, etc.).
 
@@ -130,7 +130,7 @@ Each `calypsonet-terminal-*-api-spec` repository hosted on [github.com/calypsone
 
 ## 1. Overview
 
-The new generation of the Terminal APIs introduces compatibility breaks on all existing APIs, **creates a new foundation API** (`Terminal Reader Definitions API`), and comes with a **change of form** of the deliverables (language-independent normative specifications). The changes are grouped into nineteen themes:
+The new generation of the Terminal APIs introduces compatibility breaks on all existing APIs, **creates a new definitions API** (`Terminal Reader Definitions API`), and comes with a **change of form** of the deliverables (language-independent normative specifications). The changes are grouped into nineteen themes:
 
 | # | Theme | Reader | Card | Calypso Card | Definitions | Legacy SAM | Crypto Sym. | Crypto Asym. | Generic Card | Storage Card |
 |---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -229,7 +229,7 @@ CardTransactionManager  (root interface, non-generic)
 The `SmartCardSpi` / `MultichannelSmartCardSpi` parameter is **not** a mere vehicle for the channel number. It plays up to three roles:
 
 1. **carrying the logical channel number** (with `MultichannelSmartCardSpi` only);
-2. **carrying the active state of the card**, so that the reader checks that it is still active before any transmission — an inactive card causes the `CardBrokenCommunication` error;
+2. **carrying the active state of the card**, so that the reader checks that it is still active before any transmission — an inactive card causes the `InternalCardCommunication` error;
 3. **allowing the reader to deactivate the card** (`SmartCardSpi.deactivate()`), for example after a communication error or on explicit channel closure.
 
 #### 2.3.2 `SmartCard` lifecycle
@@ -273,13 +273,13 @@ Two threats are detected through the **duration of the exchanges**, and the new 
 - **Targeted attack surface**: **application-level attack** (software relay of APDUs, card emulation by a generic device), as opposed to attacks at the physical RF transport level, which are covered by hardware countermeasures.
 - **Units**: every duration carries the suffix of its unit, and the **microsecond** (`...Us`) is the unit of the whole family — Card API, Generic Card API and Storage Card API — as well as the unit of the measurement. The **effective resolution of the measurement depends on the implementation**, which must document it.
 - **Measurement location**: the **Terminal Reader API implementation** measures the effective duration of each APDU exchange and compares it with the bound declared on the request. In a Calypso transaction the bounded exchanges are **_Open Secure Session_**, **_Close Secure Session_** and **_SV Reload_ / _SV Debit_ / _SV Undebit_**, each bound covering **a single command exchange**; the bounds themselves are resolved by the Calypso card extension, not by the application (see §3.3).
-- **Behavior after an overrun**: the Card API raises the **`ApduExchangeDurationExceeded`** error, which the higher-level extensions intercept and propagate to the application as an **`InvalidCardResponse`**. The Calypso Card API now specifies this behavior: if a **secure session is open, it is automatically canceled** before the error is propagated, so that no modification performed during the session is validated by the card; **outside a session** (SV command), there is nothing to cancel and only the error is propagated to the ticketing layer, which decides what to do according to its own context. In the Generic Card API, an overrun raises `InvalidCardResponse`, whose message identifies the offending command.
+- **Behavior after an overrun**: the Card API raises the **`InternalApduExchangeDurationExceeded`** error, which the higher-level extensions intercept and propagate to the application as an **`InvalidCardResponse`**. The Calypso Card API now specifies this behavior: if a **secure session is open, it is automatically canceled** before the error is propagated, so that no modification performed during the session is validated by the card; **outside a session** (SV command), there is nothing to cancel and only the error is propagated to the ticketing layer, which decides what to do according to its own context. In the Generic Card API, an overrun raises `InvalidCardResponse`, whose message identifies the offending command.
 
 ### 3.2 Card API
 
 - **Request side**: `ApduRequest.apduExchangeMaxDurationUs: Long? = null` — maximum tolerated duration for the exchange (in microseconds); `null` means "no bound".
 - **Response side**: `ApduResponse.apduExchangeDurationUs: Long?` — effective duration of the exchange; `null` means "duration not measured".
-- **New error** `ApduExchangeDurationExceeded` — raised by `ProxyReaderApi.transmitCardRequest(...)` when the effective duration exceeds the declared bound. Like the other APDU errors, it carries `cardResponse` and `isCardResponseComplete`.
+- **New error** `InternalApduExchangeDurationExceeded` — raised by `ProxyReaderApi.transmitCardRequest(...)` when the effective duration exceeds the declared bound. Like the other APDU errors, it carries `cardResponse` and `isCardResponseComplete`.
 - The Card API specification now documents this mechanism as a **practical solution for implementing anti-relay countermeasures** (*APDU exchange execution-time control* chapter). It also states who sets the bound: it is **not a value an application can know**, and is chosen by the card extension from a configuration it obtains by its own means (see §3.3).
 
 ### 3.3 Calypso Card API
@@ -291,7 +291,7 @@ The reason is that a usable bound is the sum of two budgets held by two differen
 The *Command exchange duration bounds* section is therefore addressed to the **implementer**. It states:
 
 - **the bounded command exchanges** — _Open Secure Session_, _Close Secure Session_, and _SV Reload_ / _SV Debit_ / _SV Undebit_ (symmetric-key transactions only). Each bound covers a single command exchange, from the transmission of the command to the reception of its response; the other commands of the session or of the SV operation are not counted. Those other commands are not bounded, and an implementation **should not** bound them: their duration varies with the volume of data exchanged, so a bound would yield false positives without adding protection.
-- **the mechanism** — the Card API provides a maximum duration declared on each request (`ApduRequest.apduExchangeMaxDurationUs`, enforced by the reader through `ApduExchangeDurationExceeded`) and the effective duration measured on each response (`ApduResponse.apduExchangeDurationUs`). Two ways of applying a bound follow, which are not equivalent: **declared on the request**, resolved before the exchange and enforced by the reader; or **checked on the response**, resolved after the exchange — the only way for a bound to depend on what the exchange itself reveals, typically the KIF and KVC returned by _Open Secure Session_, which identify the key, and therefore the computation time, of the card that has just answered.
+- **the mechanism** — the Card API provides a maximum duration declared on each request (`ApduRequest.apduExchangeMaxDurationUs`, enforced by the reader through `InternalApduExchangeDurationExceeded`) and the effective duration measured on each response (`ApduResponse.apduExchangeDurationUs`). Two ways of applying a bound follow, which are not equivalent: **declared on the request**, resolved before the exchange and enforced by the reader; or **checked on the response**, resolved after the exchange — the only way for a bound to depend on what the exchange itself reveals, typically the KIF and KVC returned by _Open Secure Session_, which identify the key, and therefore the computation time, of the card that has just answered.
 - **non-silence** — an implementation must not let a transaction pass for a protected one when the countermeasure could not be applied: when no measurement is available, it reports that condition by its own means instead of remaining silent.
 - **the behavior on overrun**, unchanged: an open secure session is automatically canceled before the error is propagated as an `InvalidCardResponse`; outside a session (SV command), there is nothing to cancel and only the error is propagated.
 
@@ -418,7 +418,7 @@ The first leaves the existing `has…` and `is…` names untouched and renames t
 ### 6.2 Card API
 
 - **Removal** of `ChannelControl`, of `ProxyReaderApi.releaseChannel()` and of `CardResponseApi.isLogicalChannelOpen()` (see Theme 1).
-- **Removal** of the abstract error `AbstractApduException`: its information (`cardResponse`, `isCardResponseComplete`) is carried directly by the four errors concerned (`ReaderBrokenCommunication`, `CardBrokenCommunication`, `UnexpectedStatusWord`, `ApduExchangeDurationExceeded`).
+- **Removal** of the abstract error `AbstractApduException`: its information (`cardResponse`, `isCardResponseComplete`) is carried directly by the four errors concerned (`InternalReaderCommunication`, `InternalCardCommunication`, `InternalUnexpectedStatusWord`, `InternalApduExchangeDurationExceeded`).
 - **Boolean convention**: `CardRequest.stopOnUnsuccessfulStatusWord` → **`shouldStopOnUnsuccessfulStatusWord`**, the property being an instruction given to the implementation rather than a state.
 
 ### 6.3 Calypso Card API
@@ -522,9 +522,9 @@ Two drivers converge:
 1. **End of free-form strings for protocols**. The production versions configured protocol activation and selection filtering with **character strings** (`physicalProtocolName`, `logicalProtocolName`): non-standardized values, undetected typos, scattered documentation.
 2. **Arrival of ECP support** (Enhanced Contactless Polling), a mechanism defined by the **Apple ECP specification** that allows fast detection of cards (notably Calypso) in transit mode on iPhone, and requires sending a **specific polling frame** when detection starts. The frame is handled as opaque binary data built by the application.
 
-### 7.2 New foundation API — Terminal Reader Definitions API
+### 7.2 New definitions API — Terminal Reader Definitions API
 
-The `RfTechnology` and `CardType` enumerations are placed in a **new foundation API**, the **Terminal Reader Definitions API**, which exposes neither service interface nor SPI; its only purpose is to host the **cross-cutting enumerated types** shared between Terminal APIs.
+The `RfTechnology` and `CardType` enumerations are placed in a **new definitions API**, the **Terminal Reader Definitions API**, which exposes neither service interface nor SPI; its only purpose is to host the **cross-cutting enumerated types** shared between Terminal APIs.
 
 #### Structural consequences
 
@@ -787,9 +787,9 @@ The specifications also define common rules (non-`null` results unless stated ot
 - **Robustness**: explicit nullability and immutable data eliminate invalid states (incomplete "builder" object, unexpected `null` value).
 - **Precision**: typed pre-conditions and errors listed per operation make the contract verifiable.
 - **Java binding**: the way the Java binding will implement these principles (data classes, `Self`, default values) is part of the alignment of the Keypop modules and of the migration guide (see §23).
-- **A transcription guarded by its build**: a binding does not restate the contract in prose — in the Kotlin Multiplatform transcription each member carries a single deep link to its normative definition — so what can be checked is checked mechanically, by the `checkSpecConsistency` task of each module. Beyond the links themselves (169 types, 231 operations, 79 properties), three guards answer for rules that the specification states and that the language can break silently:
+- **A transcription guarded by its build**: a binding does not restate the contract in prose — in the Kotlin Multiplatform transcription each member carries a single deep link to its normative definition — so what can be checked is checked mechanically, by the `checkSpecConsistency` task of each module. Beyond the links themselves (170 types, 231 operations, 79 properties), three guards answer for rules that the specification states and that the language can break silently:
   - **the naming of a Boolean** (§6): a name denoting a Boolean states a predicate — `is…`, `has…`, `should…` — but Kotlin projects only the `is…` form onto a JVM name of the same shape, `hasMatched` becoming `getHasMatched()`, a name no document defines. The task examines the 31 Boolean properties of the family and requires `@get:JvmName` on each of the 7 whose name is not of the `is…` form. On a member of an interface the compiler rejects that annotation — an override keeps the JVM name of what it overrides — so the task says so instead of letting `getHasX()` through unnoticed.
-  - **the default values** (§20.10): the *Default* column of a *Data* type becomes a Kotlin default argument, which does not cross to Java, where the only constructor offered is the complete one; the caller would restate, and freeze in its own code, values that belong to the API. The task requires `@JvmOverloads` on each of the 39 primary constructors carrying a default, including those where it generates nothing today, so that a parameter added later brings its overload along by itself.
+  - **the default values** (§20.10): the *Default* column of a *Data* type becomes a Kotlin default argument, which does not cross to Java, where the only constructor offered is the complete one; the caller would restate, and freeze in its own code, values that belong to the API. The task requires `@JvmOverloads` on each of the 40 primary constructors carrying a default, including those where it generates nothing today, so that a parameter added later brings its overload along by itself.
   - **the ownership of a value** (§21): every data class holding an array must declare `equals`, `hashCode` and `toString` on the content, failing which the type claims a value semantics it does not have, since Kotlin compares an array by identity. 39 properties answer for it. The rule required no other change in the sources: no defensive copy, no mutable property, and the family's single `Mutable` parameter is the one the Crypto Symmetric API declares. That parameter is also the only place where the API keeps the caller's own value beyond the call that passed it — the crypto module writes into the list for as long as the manager it creates operates, which the specification now states, and which a binding in a language without a garbage collector has to carry explicitly, by a shared owner or by a lifetime borne by the holding object's own type.
 
 ---
@@ -1286,8 +1286,8 @@ Both state a capability the crypto module declares, and the factory answers for 
 exists. `preInitTerminalSessionContext()` and `createCardTransactionManager(…)` stay operations, and so do the
 fourteen operations of `SymmetricCryptoCardTransactionManagerSpi` — including the three that look like
 parameterless accessors: `initTerminalSecureSessionContext()`, `generateTerminalSessionMac()` and
-`finalizeTerminalSessionMac()` each compute rather than read, and each raises `SymmetricCrypto` or
-`SymmetricCryptoIO`, which a property cannot.
+`finalizeTerminalSessionMac()` each compute rather than read, and each raises `InternalSymmetricCrypto` or
+`InternalSymmetricCryptoCommunication`, which a property cannot.
 
 ### 20.7 Crypto Asymmetric API
 
@@ -1302,8 +1302,8 @@ Six accessors spread over four certificate SPIs:
 
 Each reads a field of a certificate already parsed, which is why none of them can fail. The `check…` operations
 stay operations for the same reason as in the Crypto Symmetric API: `PcaCertificateSpi.checkCertificateAndGetContent()`
-takes no argument and returns a value, but it *verifies* a signature and raises `CertificateValidation` or
-`AsymmetricCrypto`. The two `parseCertificate(…)` operations are parameterized.
+takes no argument and returns a value, but it *verifies* a signature and raises `InternalInvalidCertificate` or
+`InternalAsymmetricCrypto`. The two `parseCertificate(…)` operations are parameterized.
 
 ### 20.8 Generic Card API
 
@@ -1368,13 +1368,18 @@ The specifications also bring clarifications that do not change signatures but s
 - **Card API — APDU construction rules**: commands must strictly comply with ISO/IEC 7816-3; a case 4 command must include the `Le` field, for which the value `00h` is **recommended** (it was previously presented as mandatory).
 - **Card API — limitations**: the transmission of the *Select Application* by DF name command (reserved to the `CardSelectionRequest`) and of the *Get Response* command (status words `61XYh` and `6CXYh` are handled automatically by the reader implementation) cannot be requested.
 - **Card API — timing countermeasures**: the APDU exchange execution-time control mechanism is explicitly presented as a countermeasure against both relay and emulation (see Theme 2).
+- **Card, Crypto Symmetric and Crypto Asymmetric APIs — internal errors**: the errors these three APIs define are internal to the contract between an extension and the layer that invokes it. They do not extend `TerminalApi` and MUST NOT reach a terminal application: an implementation that reports such a condition to the application MUST report it as an error of that hierarchy, carrying the internal error as `cause`. The clause that allowed a higher-level extension to intercept `InternalApduExchangeDurationExceeded` becomes an obligation.
+- **Crypto Symmetric and Crypto Asymmetric APIs — internal status**: the *Purpose* section now states, as the Card API already did, that the API is *internal* and that terminal applications MUST NOT use it directly, an application reaching it only through the crypto module it instantiates. It is what the `Internal` prefix carried by their errors rests on.
 - **Reader API — `SmartCard` lifecycle**: now normative (see §2.3.2).
 - **Reader API — `CardReaderRegistry` never fails**: the enumeration of the readers and the retrieval of one by name are stated as free of error, and an empty result is stated to mean that no reader is registered (see §9.2).
+- **Reader API — root of the reported errors**: a new `TerminalApi` error is the root of those the public Terminal APIs report to a terminal application. The nineteen errors concerned extend it — the three of this API, the nine of the Calypso Card API, the three of the Legacy SAM API and the four of the Storage Card API — so that an error an extension adds to an inherited operation, through the *Errors* row of its type, is still caught by a single declared type. It is never raised directly, and the errors of the internal and contract APIs do not extend it.
+- **Calypso Card API — `InvalidCardSignature` in PKI mode**: the *Purpose* now states that, for a transaction secured by asymmetric cryptography, the error covers an incorrect card signature **or** a card certificate that failed validation — the condition the crypto extension reports as `InternalInvalidCertificate`, carried here as `cause`. The word *only*, which restricted the error to an incorrect signature, is dropped.
 - **All APIs — value ownership**: a new ***Value ownership*** subsection of *Document Conventions*, between *Data types* and *Type tables*, states who owns a value that crosses the API, a question on which nothing in the family said anything until now. A value passed to an operation is copied by the implementation before the operation returns, so the caller may reuse or modify its array as soon as the call returns. A value returned by an interface property or an operation belongs to the caller: it is independent of the API's state, and modifying it affects nothing. A *Data* type transfers ownership instead — the value it is constructed with belongs to the instance, and no party modifies it afterwards — not the one that supplied it, not whoever later reads it back out of the instance — which is what makes two instances carrying the same bytes equal; passing that instance to an operation does not give the content back, which at least ten operations receiving an array-holding *Data* instance would otherwise have read both ways. A parameter whose type name carries the `Mutable` prefix is the stated exception: the implementation retains it and writes into it. That exception is also the only place where the API keeps the caller's own value beyond the call that passed it — it is written into for as long as the object holding it operates — which a binding in a language without a garbage collector has to carry explicitly, by a shared owner or by a lifetime borne by that object's type. The rule governs data values only: an interface instance, the receiver that a fluent operation returns and an error carried as `Any` are not values, and answer to the sections defining them, which is what leaves `CalypsoCard` and `LegacySam` their stated nature of a *dynamic view*. It settles ninety-seven members that return a byte array or a list, `exchangedApdus` among them, and two properties whose wording read as a live collection are reworded accordingly (`CalypsoCard.files`, `GenericCardTransactionManager.lastExecutionResponses`). Copying is the means and not the rule, a last sentence adds: a binding whose language guarantees that a party cannot modify a value it has handed over, nor modify one it has handed out while the other party holds it, may exchange that value without copying it — an ownership transfer the compiler enforces and a borrow it checks both satisfy the rule, where Kotlin and Java, which guarantee neither on an array, owe the copy. That `Mutable` list is also a value two instances of the family share — the card transaction manager creates it, the crypto module writes into it, the application reads `exchangedApdus` from it — so the pair counts as one instance for the concurrency rule, which the next bullet states. Breaching any of it is a contract error, in the sense *Operation contracts* already gives the term: no error reports it, and the outcome is undefined — two instances built from the same bytes stop comparing equal, and an instance used as a key becomes unreachable under both its old and its new content. A binding has the means to guard the part of the rule that its own language can break, which §11.4 describes.
 - **All APIs — concurrency**: a new *Concurrency* subsection of *Document Conventions* states the rule that the Javadoc left to the reader: unless explicitly stated otherwise, the stateful types are *not* thread-safe, a given instance **MUST** be accessed from a single thread at a time, and distinct instances **MAY** be used concurrently. Three statements complete that permission, without which it granted more than it meant to. It says whose threads it binds — the caller's — and that where the specification itself puts an activity of the implementation on a thread of its own, the implementation must synchronize what that activity touches. Without it, the Reader API's `[MONITORING_DURING_PROCESSING]` capability, which has the reader detect a card removal while card processing runs *in a dedicated thread*, asked for exactly what the blanket rule forbade. A hand-off between threads, of an instance or of a value, must be synchronized in its own right, whether or not what is handed over is stateful: without that synchronization, the second thread may observe only part of what the first wrote — which matters where an `ObservableCardReader` notifies on its own thread and the application runs the transaction on another. A value a *Data* type owns is no exception, and the qualifier is there for it: that no party modifies it does not make its bytes visible to a thread that did not write them, so a `ByteArray` filled before the hand-off can reach the second thread incompletely even though the instance is immutable. And two instances count as one for the rule **whenever a write through one is observable through the other**, a criterion rather than a list: it covers an instance and the one that updates it, `CalypsoCard` and `LegacySam` being dynamic views written by their transaction manager, two instances that feed a common queue, as a crypto extension and the manager whose `processCommands()` processes it, and two that hold the same `Mutable` value. It leaves untouched what the permission is for: two readers of the same registry, where no write through one is observable through the other. And because the caller can only apply the criterion where the specification states the link, any other link an implementation creates is its own to synchronize.
 - **All APIs — presentation order**: a new *Presentation order* subsection of *Document Conventions* states what was until now an unwritten practice — types are presented alphabetically within a section, the properties of a type in a single table following the order of the UML class diagram and grouped by subject, and the operations of a type alphabetically, each in its own section. The rule follows the form of the presentation, and it makes the order of the specification comparable with that of its diagram. For a *Data* type the subsection adds a second criterion: the properties carrying a default are ordered from the one most often set to the one least often set, the order of the table being also the order of the constructor parameters in a binding, where a language without named arguments can only leave out a trailing run of them. This is what places `dfName` at the head of `IsoCardSelector`.
 - **All APIs — property tables**: a new *Property tables* subsection of *Document Conventions* describes the table that gathers the properties of a type, and states that a property has neither parameter nor pre-condition and raises no error (see §20.10).
 - **All APIs — pre-condition natures**: an explicit criterion distinguishes *Range* (position in a collection or memory image exposed by the API) from *Argument* (any other invalid value, including values bounded by the card or SAM protocol).
+- **All APIs — error naming**: the *Naming* subsection of *Document Conventions* now states that an error names the condition it reports, never the act that produced it, and carries no category word — no `Error`, `Failure` or `Exception` suffix, a language binding appending the suffix that language expects; that an acronym inside a name is written as an ordinary word, capitalized on its first letter only; and that an error a terminal application never handles carries the `Internal` prefix, taking the rest of its name from the public error reporting the same condition where there is one. The **nine errors of the internal APIs therefore all begin with `Internal`**, and none of the nineteen errors a terminal application handles does, so the prefix alone tells an implementer which side an error belongs to and which ones must be wrapped before they reach an application. The errors that report a failed exchange with a crypto module also join the `…Communication` family that `CardCommunication` and `ReaderCommunication` already form. Annex A gives the correspondence from each production name.
 - **Storage Card API — scope**: the *Scope* section explicitly lists the supported products (MIFARE Ultralight, MIFARE Classic 1K, MIFARE Classic 4K, ST25 SRT512), identified by the values of `StorageCardProductType`.
 
 ### 21.1 Worked examples — value ownership and concurrency
@@ -1556,7 +1561,7 @@ fun processCommands() {
 
 ## 22. Elements under study
 
-The following elements appear in grey in the Legacy SAM API diagram; they are **not** part of the normative scope submitted for validation:
+The following elements appear in gray in the Legacy SAM API diagram; they are **not** part of the normative scope submitted for validation:
 
 - `LegacySamApiFactory.createSecureReadTransactionManager(samReader, sam, securitySettings)` and the `SecureReadTransactionManager` interface;
 - `FreeTransactionManager.preparePlainLoadWorkKey(...)` and `preparePlainExportWorkKey(...)`;
@@ -1654,7 +1659,7 @@ This annex lists, for each API, what becomes of each element of the Java version
 | `CardReaderEvent` (interface) | → `CardReaderEvent` data class (`readerName`, `type`, `scheduledCardSelectionsResponse?`) |
 | `CardReaderEvent.Type` (`…`, `UNAVAILABLE`) | → `CardReaderEventType` (`…`, `READER_UNREGISTERED`) |
 | `ChannelControl` | Removed |
-| `CardCommunicationException`, `ReaderCommunicationException`, `InvalidCardResponseException` | → `CardCommunication`, `ReaderCommunication`, `InvalidCardResponse` |
+| `CardCommunicationException`, `ReaderCommunicationException`, `InvalidCardResponseException` | → `CardCommunication`, `ReaderCommunication`, `InvalidCardResponse`, now extending `TerminalApi` |
 | `ReaderProtocolNotSupportedException` | Removed |
 | `reader.selection.InvalidCardResponseException` | Removed (duplicate) |
 | `CardSelectionManager.setMultipleSelectionMode()`, `prepareReleaseChannel()` | Removed |
@@ -1679,6 +1684,7 @@ This annex lists, for each API, what becomes of each element of the Java version
 | `CardTransactionManager<T>.processCommands(ChannelControl) → T` | → `CardTransactionManager.processCommands() → Unit` (non-generic) |
 | — | Added: `IsoCardTransactionManager`, `MultichannelCardTransactionManager` |
 | — | Added: `CardDetectionSettings` data class |
+| — | Added: `TerminalApi` error, root of those the public Terminal APIs report to an application (see §21) |
 
 ### A.2 Terminal Card API (Java 2.0.1 → 3.0.0)
 
@@ -1697,8 +1703,8 @@ This annex lists, for each API, what becomes of each element of the Java version
 | `ProxyReaderApi.transmitCardRequest(CardRequestSpi, ChannelControl)`, `releaseChannel()` | Removed → `transmitCardRequest(cardRequest, smartCard)`, `transmitCardRequestAndCloseChannel(cardRequest, multichannelSmartCard)`, `closeChannel(multichannelSmartCard)` |
 | `ChannelControl` | Removed |
 | `AbstractApduException` (`getCardResponse`, `isCardResponseComplete`) | Removed; `cardResponse: CardResponse?` and `isCardResponseComplete: Boolean` properties carried by the APDU errors |
-| `CardBrokenCommunicationException`, `ReaderBrokenCommunicationException`, `UnexpectedStatusWordException`, `ParseException` | → `CardBrokenCommunication` (also raised if the card is no longer active), `ReaderBrokenCommunication`, `UnexpectedStatusWord`, `Parse` |
-| — | Added: `ApduExchangeDurationExceeded` error |
+| `CardBrokenCommunicationException`, `ReaderBrokenCommunicationException`, `UnexpectedStatusWordException`, `ParseException` | → `InternalCardCommunication` (also raised if the card is no longer active), `InternalReaderCommunication`, `InternalUnexpectedStatusWord`, `InternalUnparsableSelectionResponse` |
+| — | Added: `InternalApduExchangeDurationExceeded` error |
 
 ### A.3 Terminal Calypso Card API (Java 2.3.0 → 3.0.0)
 
@@ -1748,7 +1754,7 @@ This annex lists, for each API, what becomes of each element of the Java version
 | `CalypsoCard.getTransactionCounter() → Int` | → property `transactionCounter → Int?`; the *State* pre-condition requiring an open secure session is removed, and the value is fed by any *Open Secure Session*, the pre-opening performed during the selection included (see Theme 18) |
 | `ChannelControl` | Removed |
 | `CardIOException`, `ReaderIOException`, `UnexpectedCommandStatusException`, `SelectFileException` | Removed |
-| `CardSignatureNotVerifiableException`, `CryptoException`, `CryptoIOException`, `InconsistentDataException`, `InvalidCardSignatureException`, `InvalidCertificateException`, `InvalidPinException`, `SessionBufferOverflowException`, `UnauthorizedKeyException` | → same names without the `Exception` suffix |
+| `CardSignatureNotVerifiableException`, `CryptoException`, `CryptoIOException`, `InconsistentDataException`, `InvalidCardSignatureException`, `InvalidCertificateException`, `InvalidPinException`, `SessionBufferOverflowException`, `UnauthorizedKeyException` | → same names without the `Exception` suffix, except `CryptoIOException` → `CryptoCommunication`; all now extending `TerminalApi` (Reader API) |
 
 ### A.4 Terminal Calypso Crypto Legacy SAM API (Java 1.0.0 → 2.0.0)
 
@@ -1796,7 +1802,7 @@ This annex lists, for each API, what becomes of each element of the Java version
 | `TraceableSignatureVerificationData.withSamTraceabilityMode(int offset, SamTraceabilityMode mode, LegacySamRevocationServiceSpi service)`, `withoutBusyMode()` | → properties `samTraceabilityMode: SamTraceabilityMode? = null`, `traceabilityOffset = 0`, `samRevocationStatusProvider: LegacySamRevocationStatusProvider? = null`, `isBusyModeEnabled = true` |
 | `SecuritySetting.setControlSamResource(samReader, controlSam)` | → `LegacySamSecuritySettings` data class (`samReader`, `controlSam`); `securitySetting` parameter → `securitySettings` in `createSecureWriteTransactionManager` and `createAsyncTransactionCreatorManager` |
 | `ReaderIOException`, `SamIOException`, `UnexpectedCommandStatusException` | Removed |
-| `InconsistentDataException`, `InvalidSignatureException`, `SamRevokedException` | → `InconsistentData`, `InvalidSignature`, `SamRevoked` |
+| `InconsistentDataException`, `InvalidSignatureException`, `SamRevokedException` | → `InconsistentData`, `InvalidSignature`, `SamRevoked`, now extending `TerminalApi` (Reader API) |
 
 ### A.5 Terminal Calypso Crypto Symmetric API (Java 0.1.1 → 0.2.0)
 
@@ -1809,7 +1815,7 @@ This annex lists, for each API, what becomes of each element of the Java version
 | `SymmetricCryptoCardTransactionManagerFactorySpi.createCardTransactionManager(…, List<byte[]> transactionAuditData)` | → `exchangedApdus: MutableList<ByteArray>` |
 | `SymmetricCryptoCardTransactionManagerFactorySpi.getMaxCardApduLengthSupported()` | → property `maxSupportedCardApduLength` |
 | `SymmetricCryptoCardTransactionManagerFactorySpi.isExtendedModeSupported()` | → property `isExtendedModeSupported` |
-| `SymmetricCryptoException`, `SymmetricCryptoIOException` | → `SymmetricCrypto`, `SymmetricCryptoIO` |
+| `SymmetricCryptoException`, `SymmetricCryptoIOException` | → `InternalSymmetricCrypto`, `InternalSymmetricCryptoCommunication` |
 
 ### A.6 Terminal Calypso Crypto Asymmetric API (Java 0.2.0 → 0.3.0)
 
@@ -1824,7 +1830,7 @@ This annex lists, for each API, what becomes of each element of the Java version
 | `CaCertificateSpi.getIssuerPublicKeyReference()`, `CardCertificateSpi.getIssuerPublicKeyReference()`, `getCardAid()`, `getCardSerialNumber()` | → properties `issuerPublicKeyReference`, `cardAid`, `cardSerialNumber` |
 | `CardPublicKeySpi` (`getRawValue`) | Removed |
 | `AsymmetricCryptoCardTransactionManagerSpi.initTerminalPkiSession(CardPublicKeySpi)` | → `initTerminalPkiSession(cardPublicKey: ByteArray)` |
-| `AsymmetricCryptoException`, `CertificateValidationException` | → `AsymmetricCrypto`, `CertificateValidation` |
+| `AsymmetricCryptoException`, `CertificateValidationException` | → `InternalAsymmetricCrypto`, `InternalInvalidCertificate` |
 
 ### A.7 Terminal Generic Card API (Java 1.0.0 → 2.0.0)
 
@@ -1858,7 +1864,7 @@ This annex lists, for each API, what becomes of each element of the Java version
 | — | Added: `StorageCardSecuritySettings` data class (`readCommandMaxDurations`); `securitySettings` parameter added to `StorageCardApiFactory.createStorageCardTransactionManager(...)` |
 | `StorageCardTransactionManager.prepareWriteBlocks(int, byte[])` | → `prepareWriteBlocks(commandId: Int, fromBlockAddress: Int, data: ByteArray)` |
 | `StorageCardException` (`getBlockAddress`) | Removed; the errors carry `blockAddress: Int?` and `commandId: Int?` |
-| `SCAuthenticationFailedException` (extends `CardCommunicationException`) | → `StorageCardAuthenticationFailed` (no parent error) |
+| `SCAuthenticationFailedException` (extends `CardCommunicationException`) | → `StorageCardAuthenticationFailed`, extending `TerminalApi` (Reader API) |
 | `SCCardCommunicationException`, `SCInvalidCardResponseException`, `SCReaderCommunicationException` | → `StorageCardCardCommunication`, `StorageCardInvalidCardResponse`, `StorageCardReaderCommunication` (parents unchanged) |
 
 ### A.9 Terminal Reader Definitions API (new, 1.0.0)
